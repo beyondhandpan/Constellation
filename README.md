@@ -29,14 +29,14 @@ Mac TouchOSC "Bridge" ◄──► iPad TouchOSC panel
 | Path | What |
 |---|---|
 | `mainstage/scripter_v1_8.js` | Current Scripter latch script. Paste into each patch's Scripter; change only the `TAG` line. Blocks Program Change and Bank Select from reaching the instrument. |
-| `touchosc/Bridge_v2.11.tosc` | Current Mac TouchOSC bridge (MIDI: 1 Erae, 2 iPad, 3 IAC Bus 1, 4 IAC Bus 2; OSC connection 1 UDP receive 9001). Sends Bank Select and runs CLEAR ALL. |
+| `touchosc/Bridge_v2.17.tosc` | Current Mac TouchOSC bridge (MIDI: 1 Erae, 2 iPad, 3 IAC Bus 1, 4 IAC Bus 2; OSC connection 1 UDP receive 9001). Sends Bank Select and runs CLEAR ALL. |
 | `touchosc/iPad_v1.22.tosc` | Current iPad panel: live set/patch name, six patch cards with synth icons, latch marks, BPM readout. |
 | `helper/PatchNameHelper_v9.applescript` | Mac only. Reads MainStage's patch list and sends names, cards and the bank. Run it inside Script Editor. |
 | `mainstage/tempo_sender.js` | Scripter that sends the MainStage tempo and play/stop state to the iPad. |
 | `erae/` | Erae Lab layout exports (Layout 1 and 2). |
-| `docs/` | Erae Lab setup, MainStage setup, library setup, porting notes, Launch Control XL 3 notes, master clock/tempo, looper. |
+| `docs/` | START_OF_SESSION.md checklist, Erae Lab setup, MainStage setup, library setup, porting notes, Launch Control XL 3 notes, master clock/tempo, looper. |
 | `tests/` | Offline tests (run from `tests/`): `node scripter_test.js`, `node tempo_test.js` |
-| `mainstage/scripter_v1_4.js`, `touchosc/Bridge_v2.7.tosc`, `touchosc/iPad_v1.13.tosc` | Older versions, kept for reference. Do not use with the files above. |
+| `mainstage/scripter_v1_4.js`, `touchosc/Bridge_v2.7.tosc`, `touchosc/Bridge_v2.11.tosc`, `touchosc/iPad_v1.13.tosc` | Older versions, kept for reference. Do not use with the files above. |
 
 ## Requirements
 
@@ -50,7 +50,7 @@ Embodme Erae 2 (firmware 2.1.3 recommended), Erae Lab, macOS, MainStage 4.3.1, A
 - The BPM shown on the Erae screen does not update when following an external MainStage clock (the tempo itself follows).
 - A patch can come back still latched after a set change (MainStage does not tell the script when a patch is selected). Press CLEAR ALL before Next/Previous Set.
 - CLEAR ALL reaches only the currently selected set.
-- Use Bridge v2.11 with helper v9 and iPad v1.22. Older bridges do not send the bank or the latch lights.
+- Use Bridge v2.17 with helper v9 and iPad v1.22. Older bridges do not send the bank or the latch lights.
 
 ## License
 

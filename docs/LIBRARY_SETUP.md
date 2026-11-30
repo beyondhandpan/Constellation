@@ -9,7 +9,7 @@ Written after building a library of hundreds of patches in many sets of 12. Ever
 
 ## 2. Bank Select from the Bridge
 The Erae can only send program numbers, and MainStage applies a Bank Select to one program change only. So:
-1. Open **Bridge_v2.11.tosc** in TouchOSC on the Mac. MIDI connections: 1 Erae 2 MIDI (send and receive), 2 TouchOSC Bridge (send), 3 IAC Driver Bus 1 (receive, optional), 4 IAC Driver Bus 2 (send).
+1. Open **Bridge_v2.17.tosc** in TouchOSC on the Mac. MIDI connections: 1 Erae 2 MIDI (send and receive), 2 TouchOSC Bridge (send), 3 IAC Driver Bus 1 (receive, optional), 4 IAC Driver Bus 2 (send), 5 Launch Control XL 3 (receive only; lets the iPad volume bar follow XL3 fader 1).
 2. OSC tab: Connection 1 enabled, UDP, **Receive Port 9001**.
 3. Run only one Bridge copy at a time.
 
