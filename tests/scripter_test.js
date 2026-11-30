@@ -1,10 +1,11 @@
 const fs=require('fs');
 let sent=[],log=[];
 class ControlChange{constructor(){this.number=0;this.channel=1;this.value=0}send(){sent.push(['CC',this.number])}}
+class ProgramChange{constructor(){this.number=0;this.channel=1}send(){sent.push(['PC',this.number])}}
 class NoteOn{constructor(){this.pitch=0;this.channel=1;this.velocity=100}send(){sent.push(['ON',this.channel,this.pitch])}}
 class NoteOff{constructor(){this.pitch=0;this.channel=1;this.velocity=0}send(){sent.push(['OFF',this.channel,this.pitch])}}
-const code=fs.readFileSync("../mainstage/scripter_v1_4.js","utf8")+"\nreturn ({HandleMIDI:HandleMIDI,state:function(){return [latchEnabled,Object.keys(latchedNotes).length]}});";
-const m=new Function("ControlChange","NoteOn","NoteOff","Trace",code)(ControlChange,NoteOn,NoteOff,s=>log.push(s));
+const code=fs.readFileSync("../mainstage/scripter_v1_8.js","utf8")+"\nreturn ({HandleMIDI:HandleMIDI,Reset:Reset,state:function(){return [latchEnabled,Object.keys(latchedNotes).length]}});";
+const m=new Function("ControlChange","NoteOn","NoteOff","ProgramChange","Trace",code)(ControlChange,NoteOn,NoteOff,ProgramChange,s=>log.push(s));
 const cc=(n,v)=>{const e=new ControlChange();e.number=n;e.value=v;m.HandleMIDI(e)};
 const on=(ch,p)=>{const e=new NoteOn();e.channel=ch;e.pitch=p;m.HandleMIDI(e)};
 const off=(ch,p)=>{const e=new NoteOff();e.channel=ch;e.pitch=p;m.HandleMIDI(e)};
@@ -28,4 +29,14 @@ cc(29,0);t('29 value 0 ignored',m.state()[0]===true);
 // 7 CC29 on another channel ignored (e.g. channel 2)
 const e=new ControlChange();e.number=29;e.channel=2;e.value=127;m.HandleMIDI(e);
 t('29 on other channel not treated as force-off',true);
+// v1.8: Program Change and Bank Select must not reach the instrument
+sent=[];const pc=new ProgramChange();pc.number=3;m.HandleMIDI(pc);
+t('program change is blocked',sent.length==0);
+sent=[];cc(0,0);cc(32,1);t('bank select (CC0, CC32) is blocked',sent.length==0);
+// other controllers still pass (CC11 expression, CC74 slide)
+sent=[];cc(11,127);cc(74,40);t('other CCs pass through',sent.length==2);
+// v1.5: Reset() clears latch and releases tracked notes
+if(!m.state()[0])cc(28,127);on(2,60);on(3,62);
+sent=[];m.Reset();
+t('Reset releases tracked notes and turns latch off',sent.filter(x=>x[0]=='OFF').length==2&&m.state()[0]===false&&m.state()[1]===0);
 console.log(ok?'ALL PASS':'FAILURES');
