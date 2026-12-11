@@ -2,7 +2,7 @@
 
 Nothing here has been tested by the original author. It is a plan.
 
-**Carries over:** the Erae Lab layouts, the MIDI map, the latch logic (`mainstage/scripter_v1_8.js`), the iPad panel and the Bridge Lua (change port names and OSC addresses; use loopMIDI in place of the IAC Driver).
+**Carries over:** the Erae Lab layouts, the MIDI map, the latch logic (`mainstage/scripter_v1_12.js`), the iPad panel and the Bridge Lua (change port names and OSC addresses; use loopMIDI in place of the IAC Driver).
 
 **Must be rebuilt:** the patch/set/program/bank structure, and the helper (macOS Accessibility has no Windows equivalent).
 

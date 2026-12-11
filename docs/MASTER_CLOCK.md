@@ -16,7 +16,7 @@ MainStage's concert tempo lives in Concert Settings Inspector > Timing > Tempo.
 
 ## 2. Tempo knob (Launch Control XL 3)
 
-Bottom-right knob, CC36, Ch 1. In Edit mode, at **concert** level, add a Knob screen control in Layout mode, learn it with **Assign & Map**, then in the Screen Control Inspector choose Map Parameter > Actions > **Tempo / Tap Tempo**. Range Min 60, Max 120 (adjust to taste). Works on every patch.
+Bottom-right knob, CC36, Ch 1. In Edit mode, at **concert** level, add a Knob screen control in Layout mode, learn it with **Assign & Map**, then in the Screen Control Inspector choose Map Parameter > Actions > **Tempo / Tap Tempo**. Range Min 60, Max 120 (set in the Screen Control Inspector; adjust to taste). Works on every patch.
 
 ## 3. Play/Stop button (Launch Control XL 3)
 
@@ -43,15 +43,18 @@ It sends on Ch 14:
 
 BPM = CC21 x 128 + CC20 + CC22 / 10. Sent on any change and about every 16 beats while playing.
 
-iPad panel `iPad_v1.13.tosc` shows "xxx.x BPM" to the left of the patch name: white while playing, grey while stopped.
+iPad panel `iPad_v1.23.tosc` shows "xxx.x BPM" to the left of the patch name: white while playing, grey while stopped.
 
-MainStage delivers these straight to the iPad over the "TouchOSC Bridge" port, so the Mac Bridge is not involved. Use **Bridge v2.7**; older bridges (v2.6 and earlier) do not send the latch lights.
+MainStage delivers these straight to the iPad over the "TouchOSC Bridge" port, so the Mac Bridge is not involved. Use the current Bridge (v2.27).
 
 Offline test: `cd tests && node tempo_test.js`.
 
 ## Pre-show routine
 
 1. XL3: press Mode, choose Constellation (it reverts to Mode 16 after a power cycle).
-2. Bridge v2.7 and iPad v1.13 loaded.
+2. Bridge v2.27 and iPad v1.23 loaded.
 3. Press the XL3 Play/Stop button once so the clock is running; the Erae follows the tempo.
 4. Turn the tempo knob and watch the iPad.
+
+## 5. Clock to pedals
+MIDI clock to delay pedals through a UM-ONE is a separate concert-level strip; see `PEDAL_CLOCK.md`. Build it by duplicating an existing External MIDI strip.
